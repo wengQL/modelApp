@@ -1,0 +1,54 @@
+.render-settings {
+  display: flex;
+  flex-direction: column;
+}
+
+.rs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.rs-section.rs-dim .rs-slider,
+.rs-section.rs-dim .rs-row-sub {
+  opacity: 0.45;
+}
+
+.rs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.rs-row-sub {
+  min-height: 26px;
+}
+
+.rs-hint {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rs-help {
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 13px;
+  cursor: help;
+}
+
+.rs-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 4px;
+}
+
+.rs-slider .ant-slider {
+  margin: 4px 0 6px;
+}
+
+.rs-slider .ant-typography {
+  font-size: 12px;
+}

@@ -1,0 +1,141 @@
+{
+  "name": "pmps-model-viewer",
+  "productName": "永磁推进系统三维模型浏览器",
+  "description": "PMPS 3D model viewer (Electron desktop)",
+  "author": "CJAI",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "serve": "node server/resource-server.mjs",
+    "lint": "eslint .",
+    "desktop": "npm run build && electron .",
+    "desktop:start": "electron .",
+    "desktop:dev": "vite --port 8633",
+    "desktop:pack": "npm run build && electron-builder --win --dir",
+    "desktop:dist": "npm run build && electron-builder --win nsis portable",
+    "linux:pack": "npm run build && electron-builder --linux --dir",
+    "linux:dist": "npm run build && electron-builder --linux AppImage deb rpm"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.5.2",
+    "antd": "^5.22.4",
+    "occt-import-js": "^0.0.23",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.171.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.171.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^37.10.3",
+    "electron-builder": "^25.1.8",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.cjai.pmps-model-viewer",
+    "productName": "PMPS Model Viewer",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "executableName": "PMPSModelViewer",
+      "signAndEditExecutable": false,
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PMPS-Model-Viewer-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "executableName": "pmps-model-viewer",
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "synopsis": "永磁推进系统三维模型浏览器",
+      "description": "永磁推进系统虚拟试验背景环境库 / 试验设备库的三维模型浏览工具",
+      "maintainer": "CJAI",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PMPS-Model-Viewer-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0 | libgtk-3-0t64",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libasound2 | libasound2t64"
+      ]
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-rpmbuild-define=_build_id_links none"
+      ]
+    },
+    "appImage": {
+      "artifactName": "PMPS-Model-Viewer-${version}-${arch}.AppImage"
+    },
+    "portable": {
+      "requestExecutionLevel": "user",
+      "artifactName": "PMPS-Model-Viewer-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "永磁推进系统三维模型浏览器"
+    }
+  }
+}

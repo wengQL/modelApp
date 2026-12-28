@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 构建产物
+pmps-model-viewer/dist/
+pmps-model-viewer/*.tsbuildinfo
+pmps-model-viewer/.build-appimage.log
+release*/
+release-*/
+
+# 发布物 / 安装包（体积大，单文件超 GitHub 100MB 上限）
+/发布/
+
+# 本地运行时/工具目录
+.workbuddy/
+.DS_Store
+Thumbs.db
+*.log

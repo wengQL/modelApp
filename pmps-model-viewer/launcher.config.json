@@ -1,0 +1,6 @@
+{
+  "MODEL-DIR": "D:/AI_Projects/JS可视化/model",
+  "PORT": 8866,
+  "HOST": "0.0.0.0",
+  "OPEN-BROWSER": true
+}
